@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local files
+temp_uploads/*
+!temp_uploads/.gitkeep
+*.log
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Documentation
+*.md
+!README.md

@@ -1,0 +1,174 @@
+<ou-page-container size="2xl">
+  <div class="browse-layout">
+    <!-- Left Sidebar - File Browser -->
+    <aside class="file-browser">
+      <ou-card variant="outlined" class="browser-card">
+        <div card-header>
+          <div class="browser-header">
+            <h2 class="browser-title">Transcript Storage</h2>
+            <button class="view-toggle" (click)="viewMode.set(viewMode() === 'list' ? 'grid' : 'list')">
+              @if (viewMode() === 'list') {
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+              } @else {
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              }
+            </button>
+          </div>
+        </div>
+
+        <div card-body>
+          <!-- Breadcrumb -->
+          <div class="breadcrumb">
+            <button class="breadcrumb-item" (click)="currentPath.set('transcripts/')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              Home
+            </button>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">{{ currentPath() }}</span>
+          </div>
+
+          <!-- Search -->
+          <div class="search-box">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Search transcripts..."
+              [(ngModel)]="searchQuery"
+              class="search-input"
+            />
+          </div>
+
+          <!-- Folders -->
+          @if (currentPath() === 'transcripts/') {
+            <div class="folders-section">
+              <h3 class="section-label">Folders</h3>
+              <div class="folders-list">
+                @for (folder of folders; track folder.path) {
+                  <button class="folder-item" (click)="openFolder(folder)">
+                    <svg class="folder-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    <div class="folder-info">
+                      <span class="folder-name">{{ folder.name }}</span>
+                      <span class="folder-count">{{ folder.fileCount }} files</span>
+                    </div>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Files -->
+          <div class="files-section">
+            <div class="section-header">
+              <h3 class="section-label">Files</h3>
+              <span class="file-count">{{ filteredTranscripts.length }} transcripts</span>
+            </div>
+
+            <div class="files-list" [class.grid-view]="viewMode() === 'grid'">
+              @for (file of filteredTranscripts; track file.id) {
+                <button
+                  class="file-item"
+                  [class.selected]="selectedFile()?.id === file.id"
+                  (click)="selectFile(file)"
+                >
+                  <div class="file-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+
+                  <div class="file-details">
+                    <div class="file-name">{{ file.name }}</div>
+                    <div class="file-meta">
+                      @if (file.studentName) {
+                        <span class="meta-item">{{ file.studentName }}</span>
+                        <span class="meta-separator">•</span>
+                      }
+                      <span class="meta-item">{{ formatDate(file.uploadDate) }}</span>
+                    </div>
+                    @if (file.gpa) {
+                      <div class="file-stats">
+                        <span class="stat-badge">GPA: {{ file.gpa.toFixed(2) }}</span>
+                        <span class="stat-badge">{{ file.totalCourses }} courses</span>
+                      </div>
+                    }
+                  </div>
+
+                  <ou-badge [variant]="getStatusColor(file.status)" size="sm">
+                    {{ file.status }}
+                  </ou-badge>
+                </button>
+              } @empty {
+                <div class="empty-files">
+                  <p>No transcripts found</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </ou-card>
+
+      <!-- Selected File Actions -->
+      @if (selectedFile()) {
+        <ou-card variant="elevated" class="actions-card">
+          <div card-body>
+            <h3 class="actions-title">Actions</h3>
+            <div class="action-buttons">
+              <button class="action-btn primary" (click)="viewDetails(selectedFile()!)" [disabled]="selectedFile()!.status !== 'processed'">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                View Details
+              </button>
+
+              <button class="action-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download
+              </button>
+
+              <button class="action-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                Share
+              </button>
+            </div>
+          </div>
+        </ou-card>
+      }
+    </aside>
+
+    <!-- Right Panel - Chat Interface -->
+    <main class="chat-panel">
+      <ou-chat-interface
+        emptyTitle="Ask anything about your transcripts"
+        emptyDescription="Use natural language to search, analyze, and get insights from your transcript data"
+        placeholder="Ask a question about transcripts..."
+        [suggestedPrompts]="suggestedPrompts"
+        (messageSent)="onMessageSent($event)"
+      ></ou-chat-interface>
+    </main>
+  </div>
+</ou-page-container>

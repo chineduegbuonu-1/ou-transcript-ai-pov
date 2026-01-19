@@ -1,0 +1,180 @@
+<ou-page-container size="xl">
+  <!-- Breadcrumbs -->
+  <ou-breadcrumbs [items]="breadcrumbs" [showHome]="true" class="fade-in"></ou-breadcrumbs>
+
+  <!-- Page Header -->
+  <div class="page-header fade-in">
+    <div class="header-content">
+      <h1 class="page-title">Transcript Analysis Results</h1>
+      <p class="page-subtitle">
+        Review and export the extracted transcript information
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <ou-button variant="outline" (click)="uploadAnother()" class="button-hover">
+        Upload Another
+      </ou-button>
+      <ou-button variant="primary" (click)="exportJSON()" class="button-hover">
+        Export Data
+      </ou-button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid fade-in-up">
+    <!-- GPA Card -->
+    <ou-card variant="elevated" class="summary-card gpa-card">
+      <div card-body>
+        <div class="summary-icon" [style.background-color]="getGPAColor() + '20'">
+          <svg [style.color]="getGPAColor()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <div class="summary-content">
+          <p class="summary-label">Cumulative GPA</p>
+          <p class="summary-value gpa-value" [style.color]="getGPAColor()">{{ gpa().toFixed(2) }}</p>
+        </div>
+      </div>
+    </ou-card>
+
+    <!-- Total Courses Card -->
+    <ou-card variant="elevated" class="summary-card">
+      <div card-body>
+        <div class="summary-icon" style="background-color: rgba(188, 220, 235, 0.2);">
+          <svg style="color: #BCDCEB;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="summary-content">
+          <p class="summary-label">Total Courses</p>
+          <p class="summary-value">{{ transcriptData()?.raw_courses?.length || 0 }}</p>
+        </div>
+      </div>
+    </ou-card>
+
+    <!-- Total Credits Card -->
+    <ou-card variant="elevated" class="summary-card">
+      <div card-body>
+        <div class="summary-icon" style="background-color: rgba(140, 165, 125, 0.2);">
+          <svg style="color: #8CA57D;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+        <div class="summary-content">
+          <p class="summary-label">Total Credits</p>
+          <p class="summary-value">{{ getTotalCredits() }}</p>
+        </div>
+      </div>
+    </ou-card>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Student Information -->
+    <ou-card variant="outlined" class="fade-in-up">
+      <div card-header>
+        <h2 class="section-title">Student Information</h2>
+      </div>
+
+      <div card-body>
+        <div class="info-grid">
+          @for (info of studentInfo(); track info.label) {
+            <div class="info-item">
+              <span class="info-label">{{ info.label }}</span>
+              <span class="info-value">{{ info.value }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </ou-card>
+
+    <!-- Export Actions -->
+    <ou-card variant="outlined" class="fade-in-up">
+      <div card-header>
+        <h2 class="section-title">Export Options</h2>
+      </div>
+
+      <div card-body>
+        <div class="export-options">
+          <button class="export-option" (click)="exportJSON()">
+            <div class="export-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="export-content">
+              <h3 class="export-title">JSON Format</h3>
+              <p class="export-description">Download as structured JSON data</p>
+            </div>
+          </button>
+
+          <button class="export-option" (click)="exportCSV()">
+            <div class="export-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="export-content">
+              <h3 class="export-title">CSV Format</h3>
+              <p class="export-description">Download as spreadsheet-compatible CSV</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </ou-card>
+  </div>
+
+  <!-- Course History -->
+  <ou-card variant="outlined" class="courses-card fade-in-up">
+    <div card-header>
+      <h2 class="section-title">Course History</h2>
+      <p class="section-subtitle">Complete academic record by year</p>
+    </div>
+
+    <div card-body>
+      <div class="courses-timeline">
+        @for (yearGroup of coursesByYear(); track yearGroup.year) {
+          <div class="year-group">
+            <div class="year-header">
+              <h3 class="year-title">{{ yearGroup.year }}</h3>
+              <span class="year-count">{{ yearGroup.courses.length }} courses</span>
+            </div>
+
+            <div class="courses-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Grade</th>
+                    <th>Course</th>
+                    <th>Mark</th>
+                    <th>Credit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (course of yearGroup.courses; track $index) {
+                    <tr class="course-row">
+                      <td>{{ course.grade }}</td>
+                      <td class="course-name">{{ course.course }}</td>
+                      <td>
+                        <ou-badge [variant]="getGradeColor(course.mark)" size="sm">
+                          {{ course.mark }}
+                        </ou-badge>
+                      </td>
+                      <td>{{ course.credit }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </ou-card>
+</ou-page-container>

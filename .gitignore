@@ -1,0 +1,155 @@
+# ========================================
+# Root Monorepo .gitignore
+# ========================================
+
+# ----------------------------------------
+# Environment & Secrets
+# ----------------------------------------
+.env
+.env.*
+!.env.example
+*.local
+firebase-credentials.json
+**/firebase-credentials.json
+service-account*.json
+*-credentials.json
+*.pem
+*.key
+
+# ----------------------------------------
+# IDE & Editors
+# ----------------------------------------
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ----------------------------------------
+# OS Generated Files
+# ----------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ----------------------------------------
+# Logs
+# ----------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ----------------------------------------
+# Temporary Files
+# ----------------------------------------
+*.tmp
+*.temp
+temp_uploads/
+tmp/
+
+# ----------------------------------------
+# Python (Backend & Agents)
+# ----------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+cython_debug/
+
+# ----------------------------------------
+# Node.js (Frontend)
+# ----------------------------------------
+node_modules/
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# ----------------------------------------
+# Angular (Frontend)
+# ----------------------------------------
+.angular/
+dist/
+out-tsc/
+bazel-out/
+*.tsbuildinfo
+
+# ----------------------------------------
+# Testing
+# ----------------------------------------
+coverage/
+.nyc_output/
+test-results/
+junit.xml
+
+# ----------------------------------------
+# Build Outputs
+# ----------------------------------------
+*.js.map
+*.d.ts.map
+
+# ----------------------------------------
+# Docker
+# ----------------------------------------
+*.pid
+*.seed
+*.pid.lock
+
+# ----------------------------------------
+# Misc
+# ----------------------------------------
+.cache/
+.parcel-cache/
+.turbo/

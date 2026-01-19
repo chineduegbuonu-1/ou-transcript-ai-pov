@@ -4,12 +4,40 @@
 
 The **OU - AI Transcripts** project is a comprehensive smart transcript parsing system designed to process, analyze, and extract valuable insights from high school transcripts. It leverages a microservices-based architecture with advanced AI agents to automate data extraction and validation.
 
+## 🚀 Quick Start
+
+### Running the Full Application
+
+1. **Start the Backend** (Terminal 1):
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   uvicorn main:app --reload --port 8000
+   ```
+
+2. **Start the Frontend** (Terminal 2):
+   ```bash
+   cd frontend
+   npm install
+   npm start
+   ```
+
+3. **Access the Application**:
+   - Frontend: [http://localhost:4200](http://localhost:4200)
+   - Backend API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+The application will automatically redirect to the upload page where you can drag and drop transcript files for processing.
+
 ## Architecture
 
 The system is built as a monorepo with the following components:
 
 ### Frontend (`frontend/`)
-An Angular application styled with Tailwind CSS, providing the user interface for uploading transcripts and viewing results.
+An Angular 21 application with a complete OU-branded design system, featuring:
+- Drag-and-drop file upload with progress tracking
+- Interactive results display with export capabilities
+- Full component library following University of Oklahoma brand guidelines
+- Responsive, accessible design with subtle animations
 
 ### Backend (`backend/`)
 A FastAPI-based backend service that handles API requests, manages file uploads to Cloud Storage, and orchestrates the processing pipeline.

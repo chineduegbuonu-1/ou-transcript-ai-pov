@@ -1,0 +1,192 @@
+<div class="settings-section">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Course Management</h2>
+      <p class="section-description">Manage course definitions used for transcript validation and GPA calculation.</p>
+    </div>
+    <div class="header-actions">
+      <label class="btn-secondary">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+        Import CSV
+        <input type="file" accept=".csv" (change)="onFileSelected($event)" class="file-input">
+      </label>
+      <button class="btn-secondary" (click)="exportCourses()" [disabled]="courses().length === 0">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+        </svg>
+        Export CSV
+      </button>
+      <button class="btn-primary" (click)="openAddModal()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Add Course
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <ou-card variant="default">
+      <div card-body>
+        <div class="loading-state">
+          <div class="spinner-large"></div>
+          <p>Loading courses...</p>
+        </div>
+      </div>
+    </ou-card>
+  } @else if (courses().length === 0) {
+    <ou-card variant="default">
+      <div card-body>
+        <div class="empty-state">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-16 h-16 text-gray-400">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <h3>No courses yet</h3>
+          <p>Add courses manually or import from a CSV file</p>
+          <div class="empty-state-actions">
+            <button class="btn-primary" (click)="openAddModal()">Add First Course</button>
+            <label class="btn-secondary">
+              Import CSV
+              <input type="file" accept=".csv" (change)="onFileSelected($event)" class="file-input">
+            </label>
+          </div>
+        </div>
+      </div>
+    </ou-card>
+  } @else {
+    <ou-card variant="default">
+      <div card-body padding="false">
+        <div class="courses-table-wrapper">
+          <table class="courses-table">
+            <thead>
+              <tr>
+                <th>Course Name</th>
+                <th>Code</th>
+                <th>Credits</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (course of courses(); track course.id) {
+                <tr>
+                  <td class="course-name">{{ course.name }}</td>
+                  <td>
+                    <ou-badge variant="default" size="sm">{{ course.code }}</ou-badge>
+                  </td>
+                  <td>{{ course.credits }}</td>
+                  <td>{{ course.category }}</td>
+                  <td class="description">{{ course.description || '-' }}</td>
+                  <td class="actions-col">
+                    <div class="action-buttons">
+                      <button class="icon-btn" (click)="openEditModal(course)" title="Edit">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </button>
+                      <button class="icon-btn delete" (click)="deleteCourse(course)" title="Delete">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </ou-card>
+
+    <div class="courses-summary">
+      <p>Total courses: <strong>{{ courses().length }}</strong></p>
+    </div>
+  }
+</div>
+
+<!-- Add/Edit Modal -->
+@if (showAddModal()) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingCourse() ? 'Edit Course' : 'Add New Course' }}</h3>
+        <button class="close-btn" (click)="closeModal()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Course Name *</label>
+          <input
+            type="text"
+            [(ngModel)]="newCourse.name"
+            placeholder="e.g., Algebra I"
+            class="form-input">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Course Code *</label>
+            <input
+              type="text"
+              [(ngModel)]="newCourse.code"
+              placeholder="e.g., MATH101"
+              class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label>Credits *</label>
+            <input
+              type="number"
+              [(ngModel)]="newCourse.credits"
+              step="0.5"
+              min="0"
+              placeholder="1.0"
+              class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select [(ngModel)]="newCourse.category" class="form-input">
+            <option value="">Select a category</option>
+            @for (category of categories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            [(ngModel)]="newCourse.description"
+            rows="3"
+            placeholder="Optional description"
+            class="form-input"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Cancel</button>
+        <button
+          class="btn-primary"
+          (click)="saveCourse()"
+          [disabled]="!newCourse.name || !newCourse.code || !newCourse.category || newCourse.credits <= 0">
+          {{ editingCourse() ? 'Update' : 'Add' }} Course
+        </button>
+      </div>
+    </div>
+  </div>
+}

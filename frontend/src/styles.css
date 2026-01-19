@@ -1,0 +1,118 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap');
+
+/* Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* OU Theme CSS Custom Properties */
+@layer base {
+    :root {
+        /* Primary Colors */
+        --ou-color-primary: #841617;
+        --ou-color-primary-hover: #6B1213;
+        --ou-color-primary-active: #520E0F;
+        --ou-color-primary-dark: #4E0002;
+
+        /* Neutral Colors */
+        --ou-color-black: #000000;
+        --ou-color-dark-gray: #323232;
+        --ou-color-light-gray: #F0F0F0;
+        --ou-color-white: #FFFFFF;
+
+        /* Accent Colors */
+        --ou-color-sky: #BCDCEB;
+        --ou-color-leaf: #8CA57D;
+        --ou-color-stone: #BEB4A5;
+
+        /* Semantic Colors */
+        --ou-color-success: #8CA57D;
+        --ou-color-warning: #F59E0B;
+        --ou-color-error: #DC2626;
+        --ou-color-info: #BCDCEB;
+
+        /* Text Colors */
+        --ou-text-primary: #000000;
+        --ou-text-secondary: #323232;
+        --ou-text-tertiary: #6B7280;
+        --ou-text-on-primary: #FFFFFF;
+
+        /* Background Colors */
+        --ou-bg-primary: #FFFFFF;
+        --ou-bg-secondary: #F0F0F0;
+        --ou-bg-tertiary: #F9FAFB;
+
+        /* Border Colors */
+        --ou-border-primary: #E5E7EB;
+        --ou-border-secondary: #D1D5DB;
+
+        /* Spacing */
+        --ou-spacing-xs: 0.25rem;
+        --ou-spacing-sm: 0.5rem;
+        --ou-spacing-md: 1rem;
+        --ou-spacing-lg: 1.5rem;
+        --ou-spacing-xl: 2rem;
+
+        /* Border Radius */
+        --ou-radius-sm: 0.25rem;
+        --ou-radius-md: 0.375rem;
+        --ou-radius-lg: 0.5rem;
+        --ou-radius-xl: 0.75rem;
+
+        /* Shadows */
+        --ou-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --ou-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --ou-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+        /* Transitions */
+        --ou-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        --ou-transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        --ou-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --ou-bg-primary: #1a1a1a;
+            --ou-bg-secondary: #2a2a2a;
+            --ou-bg-tertiary: #333333;
+            --ou-text-primary: #FFFFFF;
+            --ou-text-secondary: #F0F0F0;
+            --ou-text-tertiary: #D1D5DB;
+            --ou-border-primary: #404040;
+            --ou-border-secondary: #525252;
+        }
+    }
+
+    /* Base styles */
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: var(--ou-text-primary);
+        background-color: var(--ou-bg-primary);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    }
+}
+
+/* Custom utility classes */
+@layer utilities {
+    .text-ou-primary {
+        color: var(--ou-color-primary);
+    }
+
+    .bg-ou-primary {
+        background-color: var(--ou-color-primary);
+    }
+
+    .border-ou-primary {
+        border-color: var(--ou-color-primary);
+    }
+}

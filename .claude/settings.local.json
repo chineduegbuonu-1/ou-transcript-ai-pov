@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(timeout 40 npm start:*)",
+      "Bash(timeout 45 npm start:*)",
+      "Bash(timeout 30 npm start)",
+      "Bash(curl:*)",
+      "Bash(npm run build:*)",
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python -m pip install:*)"
+    ]
+  }
+}

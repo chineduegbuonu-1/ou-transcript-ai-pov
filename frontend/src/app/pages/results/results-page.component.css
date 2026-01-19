@@ -1,0 +1,403 @@
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  margin-top: 1.5rem;
+  gap: 1.5rem;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.page-title {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #841617;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  font-size: 1.125rem;
+  color: #323232;
+  opacity: 0.8;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+}
+
+.summary-card [card-body] {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.summary-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.summary-content {
+  flex: 1;
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  color: #323232;
+  opacity: 0.7;
+  margin: 0 0 0.25rem 0;
+  font-weight: 500;
+}
+
+.summary-value {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.gpa-value {
+  font-size: 2.5rem;
+}
+
+/* Content Grid */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .content-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* Section Titles */
+.section-title {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000000;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: #323232;
+  opacity: 0.7;
+  margin: 0.25rem 0 0 0;
+  line-height: 1.5;
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #323232;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000000;
+}
+
+/* Export Options */
+.export-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.export-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #FFFFFF;
+  border: 1px solid #F0F0F0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  width: 100%;
+}
+
+.export-option:hover {
+  background-color: #FEF9F9;
+  border-color: #841617;
+  transform: translateX(4px);
+}
+
+.export-option:active {
+  transform: translateX(2px);
+}
+
+.export-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #FEF9F9;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.export-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #841617;
+}
+
+.export-content {
+  flex: 1;
+}
+
+.export-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 0.125rem 0;
+}
+
+.export-description {
+  font-size: 0.75rem;
+  color: #323232;
+  opacity: 0.7;
+  margin: 0;
+}
+
+/* Courses Card */
+.courses-card {
+  margin-bottom: 3rem;
+}
+
+/* Courses Timeline */
+.courses-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.year-group {
+  animation: slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.year-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #841617;
+}
+
+.year-title {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #841617;
+  margin: 0;
+}
+
+.year-count {
+  font-size: 0.875rem;
+  color: #323232;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+/* Courses Table */
+.courses-table {
+  overflow-x: auto;
+}
+
+.courses-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.courses-table thead tr {
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.courses-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #323232;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.course-row {
+  border-bottom: 1px solid #F0F0F0;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-row:last-child {
+  border-bottom: none;
+}
+
+.course-row:hover {
+  background-color: #FEF9F9;
+}
+
+.course-row td {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #000000;
+}
+
+.course-name {
+  font-weight: 500;
+}
+
+/* Animations */
+.fade-in {
+  animation: fade-in 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button-hover {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button-hover:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.button-hover:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions > * {
+    flex: 1;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .courses-table {
+    font-size: 0.75rem;
+  }
+
+  .courses-table th,
+  .course-row td {
+    padding: 0.5rem;
+  }
+}

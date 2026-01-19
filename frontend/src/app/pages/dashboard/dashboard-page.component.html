@@ -1,0 +1,123 @@
+<ou-page-container size="2xl">
+  <div class="dashboard-page">
+    <!-- Greeting Header -->
+    <div class="greeting-section">
+      <h1 class="greeting-title">{{ greeting }}, {{ userName }}!</h1>
+      <p class="greeting-subtitle">Here's what's happening with your transcripts today</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      @for (stat of stats(); track stat.label) {
+        <ou-card variant="elevated" [hoverable]="true">
+          <div card-body>
+            <div class="stat-content">
+              <p class="stat-label">{{ stat.label }}</p>
+              <div class="stat-value-row">
+                <h2 class="stat-value">{{ stat.value }}</h2>
+                <div class="stat-change" [class.positive]="stat.trend === 'up'" [class.negative]="stat.trend === 'down'">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="trend-icon">
+                    @if (stat.trend === 'up') {
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    } @else {
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                    }
+                  </svg>
+                  <span>{{ stat.change }}%</span>
+                </div>
+              </div>
+              <p class="stat-period">{{ stat.period }}</p>
+            </div>
+          </div>
+        </ou-card>
+      }
+    </div>
+
+    <!-- Action Cards -->
+    <div class="action-section">
+      <ou-card variant="gradient" color="crimson" class="action-card">
+        <div card-body>
+          <div class="action-content">
+            <div class="action-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <div class="action-text">
+              <h3 class="action-title">Upload New Transcript</h3>
+              <p class="action-description">Start the guided upload and extraction process</p>
+            </div>
+            <button class="action-button" (click)="startUploadWorkflow()">
+              <span>Get Started</span>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </ou-card>
+    </div>
+
+    <!-- Recently Processed -->
+    <div class="recent-section">
+      <div class="section-header">
+        <h2 class="section-title">Recently Processed</h2>
+        <button class="view-all-btn" (click)="viewAllTranscripts()">
+          View all
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <ou-card variant="default">
+        <div card-body padding="false">
+          <div class="transcripts-list">
+            @for (transcript of recentTranscripts(); track transcript.id) {
+              <div class="transcript-item" (click)="viewTranscript(transcript)" [class.clickable]="transcript.status === 'completed'">
+                <div class="transcript-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+
+                <div class="transcript-info">
+                  <h4 class="transcript-name">{{ transcript.studentName }}</h4>
+                  <p class="transcript-filename">{{ transcript.name }}</p>
+                </div>
+
+                <div class="transcript-meta">
+                  @if (transcript.gpa) {
+                    <span class="transcript-gpa">GPA: {{ transcript.gpa.toFixed(2) }}</span>
+                  }
+                  <ou-badge [variant]="getStatusColor(transcript.status)" size="sm">
+                    {{ transcript.status }}
+                  </ou-badge>
+                </div>
+
+                <span class="transcript-time">{{ formatTimeAgo(transcript.processedAt) }}</span>
+
+                @if (transcript.status === 'completed') {
+                  <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                }
+              </div>
+            } @empty {
+              <div class="empty-state">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <p>No transcripts processed yet</p>
+                <button class="upload-btn" (click)="startUploadWorkflow()">Upload your first transcript</button>
+              </div>
+            }
+          </div>
+        </div>
+      </ou-card>
+    </div>
+  </div>
+</ou-page-container>

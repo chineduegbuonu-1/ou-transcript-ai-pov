@@ -1,0 +1,97 @@
+<div class="ou-file-upload">
+  <!-- Drop Zone -->
+  <div
+    class="drop-zone"
+    [class.dragging]="isDragging()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <div class="drop-zone-content">
+      <!-- Upload Icon -->
+      <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+      </svg>
+
+      <!-- Instructions -->
+      <div class="upload-text">
+        <p class="upload-title">
+          <label for="file-input" class="upload-link">Click to upload</label>
+          or drag and drop
+        </p>
+        <p class="upload-subtitle">
+          Transcript files (TXT, PDF, or images) up to {{ maxSizeMB }}MB
+        </p>
+      </div>
+
+      <!-- Hidden File Input -->
+      <input
+        id="file-input"
+        type="file"
+        [accept]="accept"
+        [multiple]="multiple"
+        (change)="onFileSelect($event)"
+        class="file-input"
+      />
+    </div>
+  </div>
+
+  <!-- File List -->
+  @if (uploadedFiles().length > 0) {
+    <div class="file-list">
+      @for (uploadedFile of uploadedFiles(); track uploadedFile.file.name) {
+        <div class="file-item" [class.error]="uploadedFile.status === 'error'">
+          <!-- File Icon & Info -->
+          <div class="file-info">
+            <span class="file-icon">{{ getFileIcon(uploadedFile.file) }}</span>
+            <div class="file-details">
+              <p class="file-name">{{ uploadedFile.file.name }}</p>
+              <p class="file-size">{{ formatFileSize(uploadedFile.file.size) }}</p>
+            </div>
+          </div>
+
+          <!-- Status & Actions -->
+          <div class="file-actions">
+            @if (uploadedFile.status === 'uploading') {
+              <!-- Progress Bar -->
+              <div class="progress-container">
+                <div class="progress-bar" [style.width.%]="uploadedFile.progress"></div>
+              </div>
+              <span class="progress-text">{{ uploadedFile.progress }}%</span>
+            }
+
+            @if (uploadedFile.status === 'success') {
+              <!-- Success Icon -->
+              <svg class="status-icon success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            }
+
+            @if (uploadedFile.status === 'error') {
+              <!-- Error Icon & Message -->
+              <svg class="status-icon error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              @if (uploadedFile.errorMessage) {
+                <span class="error-message">{{ uploadedFile.errorMessage }}</span>
+              }
+            }
+
+            <!-- Remove Button -->
+            <button
+              type="button"
+              class="remove-button"
+              (click)="removeFile(uploadedFile)"
+              [attr.aria-label]="'Remove ' + uploadedFile.file.name"
+            >
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

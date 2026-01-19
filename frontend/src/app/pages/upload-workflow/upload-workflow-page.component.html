@@ -1,0 +1,287 @@
+<ou-page-container size="2xl">
+  <div class="workflow-page">
+    <!-- Progress Steps -->
+    <div class="steps-container">
+      <div class="steps-track">
+        @for (step of steps; track step.id; let i = $index) {
+          <div class="step-wrapper">
+            <button
+              class="step-item"
+              [class.active]="i <= stepIndex"
+              [class.current]="step.id === currentStep()"
+              [class.completed]="i < stepIndex"
+              [class.clickable]="i < stepIndex"
+              (click)="goToStep(step.id)"
+              [disabled]="i >= stepIndex">
+              <div class="step-number">
+                @if (i < stepIndex) {
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                } @else {
+                  <span>{{ i + 1 }}</span>
+                }
+              </div>
+              <span class="step-label">{{ step.label }}</span>
+            </button>
+            @if (i < steps.length - 1) {
+              <div class="step-connector" [class.active]="i < stepIndex"></div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Step Content -->
+    <div class="step-content">
+      <!-- Step 1: Upload -->
+      @if (currentStep() === 'upload') {
+        <ou-card variant="default">
+          <div card-body>
+            <div class="upload-section">
+              <h2 class="step-title">Upload Transcript</h2>
+              <p class="step-description">Select a PDF or image file of the student transcript to begin processing.</p>
+
+              @if (!uploadedFile()) {
+                <div
+                  class="dropzone"
+                  (dragover)="onDragOver($event)"
+                  (drop)="onDrop($event)">
+                  <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                  <p class="dropzone-text">Drag and drop your file here, or</p>
+                  <label class="upload-button">
+                    Browse Files
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onFileSelected($event)" class="file-input">
+                  </label>
+                  <p class="file-hint">Supported formats: PDF, JPG, PNG (Max 10MB)</p>
+                </div>
+              } @else {
+                <div class="file-preview">
+                  <div class="file-info">
+                    <div class="file-icon-large">
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </div>
+                    <div class="file-details">
+                      <h4 class="file-name">{{ uploadedFile()!.file.name }}</h4>
+                      <p class="file-size">{{ formatFileSize(uploadedFile()!.file.size) }}</p>
+                    </div>
+                    <button class="remove-button" (click)="removeFile()">
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              }
+
+              <div class="action-buttons">
+                <button class="btn-secondary" (click)="cancelWorkflow()">Cancel</button>
+                <button class="btn-primary" [disabled]="!uploadedFile()" (click)="proceedToPreview()">
+                  Continue to Preview
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </ou-card>
+      }
+
+      <!-- Step 2: Preview & Extract -->
+      @if (currentStep() === 'preview') {
+        <ou-card variant="default">
+          <div card-body>
+            <div class="preview-section">
+              <h2 class="step-title">Preview & Begin Extraction</h2>
+              <p class="step-description">Review the uploaded file and start the AI extraction process.</p>
+
+              <div class="preview-container">
+                <div class="file-preview-card">
+                  <div class="preview-header">
+                    <h4>{{ uploadedFile()!.file.name }}</h4>
+                    <ou-badge variant="info" size="sm">{{ formatFileSize(uploadedFile()!.file.size) }}</ou-badge>
+                  </div>
+                  <div class="pdf-preview">
+                    @if (uploadedFile()!.previewUrl) {
+                      @if (uploadedFile()!.file.type.includes('pdf')) {
+                        <iframe
+                          [src]="uploadedFile()!.previewUrl"
+                          class="pdf-iframe"
+                          frameborder="0">
+                        </iframe>
+                      } @else {
+                        <img
+                          [src]="uploadedFile()!.previewUrl"
+                          [alt]="uploadedFile()!.file.name"
+                          class="image-preview">
+                      }
+                    }
+                  </div>
+                </div>
+
+                <div class="extraction-info">
+                  <h4 class="info-title">What happens next?</h4>
+                  <ul class="info-list">
+                    <li>
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5 text-green-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>AI will analyze the document structure</span>
+                    </li>
+                    <li>
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5 text-green-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Extract student information and courses</span>
+                    </li>
+                    <li>
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5 text-green-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Calculate GPA and validate data</span>
+                    </li>
+                    <li>
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5 text-green-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>Provide results for your review</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn-secondary" (click)="currentStep.set('upload')">Back</button>
+                <button class="btn-primary" (click)="startExtraction()" [disabled]="isExtracting()">
+                  @if (isExtracting()) {
+                    <span class="spinner"></span>
+                    <span>Extracting...</span>
+                  } @else {
+                    <span>Start Extraction</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        </ou-card>
+      }
+
+      <!-- Step 3: Review Results -->
+      @if (currentStep() === 'review') {
+        <ou-card variant="default">
+          <div card-body>
+            <div class="review-section">
+              <h2 class="step-title">Review Extraction Results</h2>
+              <p class="step-description">Verify the extracted information is accurate before publishing.</p>
+
+              @if (extractionResults()) {
+                <div class="results-grid">
+                  <div class="result-card">
+                    <h4 class="result-label">Student Name</h4>
+                    <p class="result-value">{{ extractionResults()!.studentName }}</p>
+                  </div>
+                  <div class="result-card">
+                    <h4 class="result-label">Student ID</h4>
+                    <p class="result-value">{{ extractionResults()!.studentId }}</p>
+                  </div>
+                  <div class="result-card">
+                    <h4 class="result-label">Date of Birth</h4>
+                    <p class="result-value">{{ extractionResults()!.dob }}</p>
+                  </div>
+                  <div class="result-card">
+                    <h4 class="result-label">School</h4>
+                    <p class="result-value">{{ extractionResults()!.school }}</p>
+                  </div>
+                  <div class="result-card highlight">
+                    <h4 class="result-label">Cumulative GPA</h4>
+                    <p class="result-value-large">{{ extractionResults()!.gpa.toFixed(2) }}</p>
+                  </div>
+                  <div class="result-card">
+                    <h4 class="result-label">Total Courses</h4>
+                    <p class="result-value">{{ extractionResults()!.totalCourses }}</p>
+                  </div>
+                  <div class="result-card">
+                    <h4 class="result-label">Total Credits</h4>
+                    <p class="result-value">{{ extractionResults()!.totalCredits }}</p>
+                  </div>
+                </div>
+
+                <div class="validation-status">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-6 h-6 text-green-600">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span class="validation-text">All data validated successfully</span>
+                </div>
+              }
+
+              <div class="action-buttons">
+                <button class="btn-secondary" (click)="rerunExtraction()">Re-run Extraction</button>
+                <button class="btn-primary" (click)="confirmResults()">
+                  Confirm & Continue
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </ou-card>
+      }
+
+      <!-- Step 4: Publish -->
+      @if (currentStep() === 'publish') {
+        <ou-card variant="gradient" color="green">
+          <div card-body>
+            <div class="publish-section">
+              <div class="success-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-16 h-16">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h2 class="step-title text-center">Ready to Publish</h2>
+              <p class="step-description text-center">The transcript has been extracted and validated. Click below to publish the results.</p>
+
+              <div class="publish-summary">
+                <h4>Summary</h4>
+                <ul>
+                  <li><strong>Student:</strong> {{ extractionResults()!.studentName }}</li>
+                  <li><strong>GPA:</strong> {{ extractionResults()!.gpa.toFixed(2) }}</li>
+                  <li><strong>Courses:</strong> {{ extractionResults()!.totalCourses }}</li>
+                  <li><strong>Credits:</strong> {{ extractionResults()!.totalCredits }}</li>
+                </ul>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn-secondary" (click)="currentStep.set('review')">Back to Review</button>
+                <button class="btn-primary btn-large" (click)="publishTranscript()" [disabled]="isPublishing()">
+                  @if (isPublishing()) {
+                    <span class="spinner"></span>
+                    <span>Publishing...</span>
+                  } @else {
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-6 h-6">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Publish Transcript</span>
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        </ou-card>
+      }
+    </div>
+  </div>
+</ou-page-container>
