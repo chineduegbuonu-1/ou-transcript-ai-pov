@@ -107,3 +107,5 @@ desktop.ini
 *.temp
 temp_uploads/
 uploads/
+
+Firebase-key.json
