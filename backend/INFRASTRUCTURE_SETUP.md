@@ -132,7 +132,7 @@ The Final Documentation is for creating a Pub/Sub topic:
 
 
 
-\*\*Usage:\*\* This topic will receive messages when transcripts are uploaded to the inbox/ folder
+\*\*Usage:\*\* This topic will receive messages when transcripts are uploaded to the inbox/ folder 
 
 
 
